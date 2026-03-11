@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowFinance | Your Money. Finally Organized.</title>
+    <meta name="description" content="Take control of your money. Build your future. FlowFinance is an AI-powered personal finance platform.">
+    
+    <!-- Fonts: Inter and Satoshi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="ph-fill ph-infinity"></i></div>
+                FlowFinance
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it Works</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="login">Log in</a>
+                <a href="#" class="btn btn-primary">Start Free</a>
+            </div>
+            <!-- Mobile Menu Toggle (Implementation simplified for design focus) -->
+            <button class="mobile-menu-btn"><i class="ph ph-list"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <!-- Abstract gradient mesh background elements -->
+        <div class="hero-glow shape-1"></div>
+        <div class="hero-glow shape-2"></div>
+        
+        <div class="container hero-container grid-2-col">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <div class="pill-badge">
+                    <span class="pulse-dot"></span> New: AI Budget Insights
+                </div>
+                <h1 class="hero-title">Your Money.<br><span class="text-gradient">Finally Organized.</span></h1>
+                <p class="hero-sub">Track expenses, build smarter budgets, and grow your savings with AI-powered financial insights.</p>
+                <div class="hero-cta-group">
+                    <a href="#" class="btn btn-primary btn-large">Start Free</a>
+                    <a href="#demo" class="btn btn-secondary btn-large">
+                        <i class="ph ph-play-circle"></i> Watch Demo
+                    </a>
+                </div>
+                <p class="hero-guarantee">No credit card required. Cancel anytime.</p>
+            </div>
+            
+            <div class="hero-visual" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                <div class="dashboard-mockup glass-card">
+                    <div class="mockup-header">
+                        <div class="mockup-nav">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="mockup-title">FlowFinance Dashboard</div>
+                    </div>
+                    <div class="mockup-body">
+                        <!-- Simulated sidebar -->
+                        <div class="mockup-sidebar">
+                            <div class="sidebar-item active"></div>
+                            <div class="sidebar-item"></div>
+                            <div class="sidebar-item"></div>
+                            <div class="sidebar-item"></div>
+                            <div class="sidebar-divider"></div>
+                            <div class="sidebar-item"></div>
+                        </div>
+                        <!-- Simulated main content area -->
+                        <div class="mockup-main">
+                            <!-- Hero Chart Container -->
+                            <div class="mockup-card balance-card">
+                                <div class="card-header-mini">
+                                    <span class="card-title-mini">Total Balance</span>
+                                    <span class="card-badge">+12.5%</span>
+                                </div>
+                                <div class="balance-amount">$24,592.00</div>
+                                <div class="chart-container-mini">
+                                    <canvas id="heroChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="mockup-grid">
+                                <!-- Quick Stats -->
+                                <div class="mockup-card stat-card">
+                                    <div class="stat-icon"><i class="ph ph-trend-up"></i></div>
+                                    <div class="stat-info">
+                                        <div class="stat-label">Income</div>
+                                        <div class="stat-val">$8,240</div>
+                                    </div>
+                                </div>
+                                <div class="mockup-card stat-card">
+                                    <div class="stat-icon alert"><i class="ph ph-trend-down"></i></div>
+                                    <div class="stat-info">
+                                        <div class="stat-label">Expenses</div>
+                                        <div class="stat-val">$3,120</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Budget Progress -->
+                                <div class="mockup-card full-width">
+                                    <div class="card-header-mini">Monthly Budgets</div>
+                                    <div class="budget-item">
+                                        <div class="budget-info">
+                                            <span>Groceries</span>
+                                            <span>$450 / $600</span>
+                                        </div>
+                                        <div class="progress-bar"><div class="progress-fill" style="width: 75%; background: var(--accent);"></div></div>
+                                    </div>
+                                     <div class="budget-item">
+                                        <div class="budget-info">
+                                            <span>Dining Out</span>
+                                            <span>$280 / $300</span>
+                                        </div>
+                                        <div class="progress-bar"><div class="progress-fill" style="width: 93%; background: #EF4444;"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating contextual cards -->
+                    <div class="floating-card glass-card float-1">
+                        <div class="float-icon"><i class="ph ph-sparkle text-gradient"></i></div>
+                        <div class="float-text">
+                            <strong>AI Insight</strong>
+                            <span>You saved $120 on subscriptions this month.</span>
+                        </div>
+                    </div>
+                    
+                    <div class="floating-card glass-card float-2">
+                        <div class="float-icon green"><i class="ph ph-target"></i></div>
+                        <div class="float-text">
+                            <strong>Goal Reached!</strong>
+                            <span>Emergency Fund fully funded.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trusted By Section -->
+    <section class="trust-section">
+        <div class="container text-center">
+            <p class="section-subtitle" data-aos="fade-up">Trusted by thousands of professionals worldwide</p>
+            <div class="logo-grid" data-aos="fade-up" data-aos-delay="100">
+                <!-- Logos using CSS shapes/text to simulate brands for demo -->
+                <div class="brand-logo"><i class="ph-fill ph-google-logo"></i> ACME Corp</div>
+                <div class="brand-logo"><i class="ph-fill ph-stripe-logo"></i> FinTech Daily</div>
+                <div class="brand-logo"><i class="ph-fill ph-figma-logo"></i> Productive</div>
+                <div class="brand-logo"><i class="ph-fill ph-slack-logo"></i> Nova Startups</div>
+                <div class="brand-logo"><i class="ph-fill ph-discord-logo"></i> RemoteTeams</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">Everything you need to <span class="text-gradient">master your finances</span></h2>
+            </div>
+            
+            <div class="grid-3-col feature-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card glass-card hover-glow" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-icon-wrapper">
+                        <i class="ph ph-receipt"></i>
+                    </div>
+                    <h3>Smart Expense Tracking</h3>
+                    <p>Automatically categorize and visualize your spending across all your accounts in real-time.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card glass-card hover-glow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon-wrapper">
+                        <i class="ph ph-sliders"></i>
+                    </div>
+                    <h3>Budget Automation</h3>
+                    <p>Set monthly budgets by category and track them with smart alerts before you overspend.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card glass-card hover-glow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon-wrapper highlight">
+                        <i class="ph ph-sparkle"></i>
+                    </div>
+                    <h3>AI Financial Insights</h3>
+                    <p>Get personalized, actionable recommendations to improve spending habits and uncover hidden fees.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card glass-card hover-glow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon-wrapper">
+                        <i class="ph ph-target"></i>
+                    </div>
+                    <h3>Savings Goals</h3>
+                    <p>Create visual goals like travel, investments, or emergency funds and watch your progress grow.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card glass-card hover-glow" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon-wrapper">
+                        <i class="ph ph-chart-pie-slice"></i>
+                    </div>
+                    <h3>Real-Time Analytics</h3>
+                    <p>Beautiful, interactive charts that help you truly understand your money at a glance.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card glass-card hover-glow" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon-wrapper">
+                        <i class="ph ph-lock-key"></i>
+                    </div>
+                    <h3>Secure Bank Sync</h3>
+                    <p>Connect your bank accounts safely using bank-level 256-bit encryption. Read-only access.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Demo Section -->
+    <section id="demo" class="demo-section relative">
+        <div class="demo-glow"></div>
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">Your finances in <span class="text-gradient">one powerful dashboard</span></h2>
+                <p class="section-desc">Stop jumping between banking apps. See everything that matters, exactly how you want it.</p>
+            </div>
+            
+            <div class="demo-container glass-card" data-aos="zoom-in-up" data-aos-duration="1000">
+               <div class="demo-header">
+                    <div class="demo-tabs">
+                        <button class="demo-tab active">Overview</button>
+                        <button class="demo-tab">Transactions</button>
+                        <button class="demo-tab">Budgets</button>
+                        <button class="demo-tab">Goals</button>
+                    </div>
+                    <div class="demo-filters">
+                        <span>This Month <i class="ph ph-caret-down"></i></span>
+                    </div>
+               </div>
+               
+               <div class="demo-grid">
+                   <!-- Main Chart -->
+                   <div class="demo-widget widget-large">
+                       <div class="widget-header">
+                           <h4>Cash Flow</h4>
+                           <div class="widget-actions">
+                               <i class="ph ph-dots-three"></i>
+                           </div>
+                       </div>
+                       <div class="main-chart-container">
+                           <canvas id="mainDemoChart"></canvas>
+                       </div>
+                   </div>
+                   
+                   <!-- Side Widgets -->
+                   <div class="demo-widget-column">
+                       <!-- Categories -->
+                       <div class="demo-widget">
+                            <div class="widget-header">
+                                <h4>Top Categories</h4>
+                            </div>
+                            <div class="category-list">
+                                <div class="category-item">
+                                    <div class="cat-icon" style="background: rgba(79, 70, 229, 0.2); color: var(--primary);"><i class="ph ph-house"></i></div>
+                                    <div class="cat-details">
+                                        <span class="cat-name">Housing</span>
+                                        <span class="cat-amount">$2,100</span>
+                                    </div>
+                                    <div class="cat-bar-bg"><div class="cat-bar-fill" style="width: 80%; background: var(--primary);"></div></div>
+                                </div>
+                                <div class="category-item">
+                                    <div class="cat-icon" style="background: rgba(6, 182, 212, 0.2); color: var(--secondary);"><i class="ph ph-shopping-cart"></i></div>
+                                    <div class="cat-details">
+                                        <span class="cat-name">Food</span>
+                                        <span class="cat-amount">$650</span>
+                                    </div>
+                                    <div class="cat-bar-bg"><div class="cat-bar-fill" style="width: 45%; background: var(--secondary);"></div></div>
+                                </div>
+                                 <div class="category-item">
+                                    <div class="cat-icon" style="background: rgba(34, 197, 94, 0.2); color: var(--accent);"><i class="ph ph-car"></i></div>
+                                    <div class="cat-details">
+                                        <span class="cat-name">Transport</span>
+                                        <span class="cat-amount">$320</span>
+                                    </div>
+                                    <div class="cat-bar-bg"><div class="cat-bar-fill" style="width: 25%; background: var(--accent);"></div></div>
+                                </div>
+                            </div>
+                       </div>
+                       
+                       <!-- Savings Progress -->
+                        <div class="demo-widget">
+                            <div class="widget-header">
+                                <h4>Savings Progress</h4>
+                            </div>
+                            <div class="savings-circle-container">
+                                <div class="progress-ring">
+                                    <!-- CSS semi-circle based progress -->
+                                    <div class="ring-content">
+                                        <span class="ring-percent">68%</span>
+                                        <span class="ring-label">On Track</span>
+                                    </div>
+                                    <svg viewBox="0 0 36 36" class="circular-chart">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="circle" stroke-dasharray="68, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                </div>
+                                <p class="savings-text">+$850 saved this month</p>
+                            </div>
+                       </div>
+                   </div>
+               </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="steps-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">From chaos to <span class="text-gradient">clarity in minutes</span></h2>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-line"></div>
+                
+                <div class="step-card glass-card" data-aos="fade-right">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="ph ph-plugs-connected"></i></div>
+                    <div class="step-content">
+                        <h3>Connect Securely</h3>
+                        <p>Link your bank accounts, credit cards, and investments safely in one click.</p>
+                    </div>
+                </div>
+                
+                <div class="step-card glass-card" data-aos="fade-left" data-aos-delay="100">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i class="ph ph-magic-wand"></i></div>
+                    <div class="step-content">
+                        <h3>Auto-Track Everything</h3>
+                        <p>FlowFinance automatically cleans up transactions and categorizes your spending.</p>
+                    </div>
+                </div>
+                
+                <div class="step-card glass-card" data-aos="fade-right" data-aos-delay="200">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="ph ph-rocket-launch"></i></div>
+                    <div class="step-content">
+                        <h3>Grow & Optimize</h3>
+                        <p>Get AI insights on where to cut back, optimize budgets, and improve financial habits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-grid grid-2-col">
+                <div class="benefits-content" data-aos="fade-right">
+                    <h2 class="section-title">Financial clarity <br><span class="text-gradient">without complexity</span></h2>
+                    <ul class="benefit-list">
+                        <li>
+                            <i class="ph-fill ph-check-circle"></i>
+                            <div>
+                                <strong>Understand where your money goes</strong>
+                                <p>No more guessing at the end of the month.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ph-fill ph-check-circle"></i>
+                            <div>
+                                <strong>Build better spending habits</strong>
+                                <p>Gentle nudges keep you aligned with your goals.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ph-fill ph-check-circle"></i>
+                            <div>
+                                <strong>Reach financial goals faster</strong>
+                                <p>Automate savings pathways for the things you want.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ph-fill ph-check-circle"></i>
+                            <div>
+                                <strong>Reduce financial stress</strong>
+                                <p>Confidence comes from knowing exactly where you stand.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="benefits-visual" data-aos="fade-left">
+                    <!-- Abstract geometric composition representing clarity -->
+                    <div class="abstract-comp">
+                        <div class="comp-circle c1"></div>
+                        <div class="comp-circle c2"></div>
+                        <div class="comp-glass glass-card">
+                            <div class="comp-stat">
+                                <span class="comp-label">Net Worth Growth</span>
+                                <span class="comp-val text-gradient">+34% YTD</span>
+                            </div>
+                            <div class="comp-line-chart">
+                                <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                                    <path d="M0,30 L10,20 L30,25 L50,15 L70,18 L90,5 L100,0" fill="none" stroke="url(#g1)" stroke-width="3"/>
+                                    <defs>
+                                        <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#4F46E5" />
+                                            <stop offset="100%" stop-color="#06B6D4" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">Loved by people who <span class="text-gradient">value their money</span></h2>
+            </div>
+            
+            <div class="grid-3-col">
+                <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="quote-icon"><i class="ph-fill ph-quotes"></i></div>
+                    <p class="quote-text">"FlowFinance helped me save more in 3 months than I did all last year. The AI insights actually found three subscriptions I thought I canceled months ago."</p>
+                    <div class="author-info">
+                        <div class="author-avatar">SK</div>
+                        <div>
+                            <div class="author-name">Sarah Kim</div>
+                            <div class="author-role">Product Designer</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card glass-card highlight-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="quote-icon"><i class="ph-fill ph-quotes"></i></div>
+                    <p class="quote-text">"Finally a finance app that actually makes sense. The interface is gorgeous, incredibly fast, and the budgeting tools are unmatched compared to banks."</p>
+                    <div class="author-info">
+                        <div class="author-avatar bg-accent">DO</div>
+                        <div>
+                            <div class="author-name">Daniel Ortiz</div>
+                            <div class="author-role">Freelancer</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="quote-icon"><i class="ph-fill ph-quotes"></i></div>
+                    <p class="quote-text">"I used to track everything in complex spreadsheets. FlowFinance replaced that entire workflow and gives me much clearer visualizations of my cash flow."</p>
+                    <div class="author-info">
+                        <div class="author-avatar bg-secondary">MJ</div>
+                        <div>
+                            <div class="author-name">Marcus Johnson</div>
+                            <div class="author-role">Startup Employee</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-header text-center" data-aos="fade-up">
+                <h2 class="section-title">Simple, transparent <span class="text-gradient">pricing</span></h2>
+                <p class="section-desc">Start for free, upgrade when you need more power.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <!-- Starter Tier -->
+                <div class="pricing-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="tier-name">Starter</div>
+                    <div class="tier-price">Free</div>
+                    <p class="tier-desc">Everything you need to start organizing your money.</p>
+                    <ul class="tier-features">
+                        <li><i class="ph ph-check"></i> 2 bank connections</li>
+                        <li><i class="ph ph-check"></i> Basic tracking</li>
+                        <li><i class="ph ph-check"></i> 3 monthly budgets</li>
+                        <li class="disabled"><i class="ph ph-x"></i> AI Insights</li>
+                        <li class="disabled"><i class="ph ph-x"></i> Goal tracking</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary btn-full">Get Started</a>
+                </div>
+                
+                <!-- Pro Tier (Highlighted) -->
+                <div class="pricing-card glass-card popular-tier" data-aos="fade-up" data-aos-delay="100">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="tier-name">Pro</div>
+                    <div class="tier-price">$9<span>/mo</span></div>
+                    <p class="tier-desc">Advanced tools to accelerate your financial growth.</p>
+                    <ul class="tier-features">
+                        <li><i class="ph ph-check text-accent"></i> Unlimited bank connections</li>
+                        <li><i class="ph ph-check text-accent"></i> Unlimited budgets & goals</li>
+                        <li><i class="ph ph-check text-accent"></i> AI Financial Insights</li>
+                        <li><i class="ph ph-check text-accent"></i> Advanced analytics & exports</li>
+                        <li><i class="ph ph-check text-accent"></i> Priority support</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary btn-full">Start 14-Day Free Trial</a>
+                </div>
+                
+                <!-- Business Tier -->
+                <div class="pricing-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tier-name">Business</div>
+                    <div class="tier-price">$19<span>/mo</span></div>
+                    <p class="tier-desc">For freelancers and small team finance management.</p>
+                    <ul class="tier-features">
+                        <li><i class="ph ph-check"></i> Everything in Pro</li>
+                        <li><i class="ph ph-check"></i> Separate business/personal</li>
+                        <li><i class="ph ph-check"></i> Receipt scanning</li>
+                        <li><i class="ph ph-check"></i> Tax report generation</li>
+                        <li><i class="ph ph-check"></i> Multi-user access</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary btn-full">Get Business</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container faq-container">
+            <h2 class="section-title text-center" data-aos="fade-up">Frequently Asked <span class="text-gradient">Questions</span></h2>
+            
+            <div class="faq-list" data-aos="fade-up" data-aos-delay="100">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Is my bank data secure?
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. FlowFinance uses bank-level 256-bit encryption. We use Plaid to connect to your institutions, meaning we never see or store your banking credentials. FlowFinance only has read-only access to your transaction data.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I cancel anytime?
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. There are no long-term contracts. You can cancel your subscription at any time from your account settings with a single click, no phone calls required.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Does FlowFinance support international banks?
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Currently, FlowFinance supports over 11,000 institutions in the US, Canada, UK, and Europe. We are continuously adding support for more international banks.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Is there a mobile app?
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! FlowFinance is fully responsive on the web, and native iOS and Android apps are included with all plans, allowing you to track your finances on the go.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section">
+        <div class="cta-glow"></div>
+        <div class="container">
+            <div class="cta-card glass-card text-center" data-aos="zoom-in">
+                <h2 class="cta-title">Start building a healthier financial future today.</h2>
+                <p class="cta-subtitle">Join thousands taking control of their money.</p>
+                <div class="cta-actions">
+                    <a href="#" class="btn btn-primary btn-large">Start Free Trial</a>
+                </div>
+                <p class="cta-subtext">No credit card required.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer border-t border-slate-800">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"><i class="ph-fill ph-infinity"></i></div>
+                        FlowFinance
+                    </a>
+                    <p class="footer-desc">AI-powered personal finance platform helping you take control of your money and build your future.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="ph-fill ph-twitter-logo"></i></a>
+                        <a href="#"><i class="ph-fill ph-linkedin-logo"></i></a>
+                        <a href="#"><i class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#"><i class="ph-fill ph-github-logo"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <a href="#">Features</a>
+                        <a href="#">Pricing</a>
+                        <a href="#">Security</a>
+                        <a href="#">Changelog</a>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <a href="#">About</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <a href="#">Help Center</a>
+                        <a href="#">Guides</a>
+                        <a href="#">API</a>
+                        <a href="#">Community</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 FlowFinance. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Chart.js for Demo Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+</html>
